@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // A self-contained server for Catalyst AppSail. Images are already small webp files, so they are served as they are.
+  output: "standalone",
+  images: { unoptimized: true },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

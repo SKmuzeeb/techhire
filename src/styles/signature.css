@@ -1,0 +1,87 @@
+/* One colour family per service: --a bright, --d deep, --l light */
+[data-service] { --a: #58b9f3; --d: #1f6d94; --l: #bfe5fb; }
+[data-service="corporate-websites"] { --a: #9db8cb; --d: #2f4454; --l: #dfe9f0; }
+[data-service="portfolio-websites"] { --a: #ffa45c; --d: #8c430b; --l: #ffe0c7; }
+[data-service="landing-pages"] { --a: #ff8fc0; --d: #9b1f5a; --l: #ffd8e8; }
+[data-service="custom-web-applications"] { --a: #8ba4ff; --d: #24379c; --l: #d6deff; }
+[data-service="domain-management"] { --a: #3fd0c0; --d: #0d5f57; --l: #c6f3ee; }
+[data-service="hosting-deployment"] { --a: #6bdc8b; --d: #14592b; --l: #cff5d9; }
+[data-service="website-maintenance"] { --a: #f6bd4a; --d: #7d5206; --l: #fdebc4; }
+[data-service="technical-support"] { --a: #ff7a6b; --d: #941f15; --l: #ffd6d1; }
+[data-service="seo-optimization"] { --a: #c3e04b; --d: #4c5e05; --l: #eef8c4; }
+[data-service="ai-automation"] { --a: #cf9aff; --d: #5c1d8f; --l: #eedcff; }
+
+.svc .inn-split > div > p:first-child { border-left: 6px solid var(--a); padding-left: 22px; font-size: 21px; font-weight: 500; }
+.svc .faqs [open] summary::after { color: var(--d); }
+.svc .inn-note { background: var(--l); }
+.tiles [data-service] .tile-art { background: linear-gradient(#eaeaea, #eaeaea), var(--l); background-blend-mode: multiply; isolation: isolate; }
+.tiles [data-service] .tile-art img { mix-blend-mode: multiply; }
+
+/* product pages: each in its own colour */
+[data-project="hiretarget"] { --a: #8d86f5; --d: #372f96; --l: #dad7ff; }
+[data-project="hita"] { --a: #ff9a76; --d: #97350f; --l: #ffdccf; }
+[data-project="hirenzo"] { --a: #4fd1a5; --d: #0f5a43; --l: #c9f3e4; }
+[data-project] .cover li:nth-child(odd) { background: linear-gradient(140deg, #0a0a0a 25%, var(--d)); color: #fff; }
+[data-project] .cover li:nth-child(even) { background: linear-gradient(150deg, var(--a), var(--l)); color: #0a0a0a; }
+[data-project] .cover li:nth-child(odd)::after { background: radial-gradient(circle at 35% 65%, var(--l), var(--a) 55%, var(--d)); }
+[data-project] .cover li:nth-child(even)::after { background: radial-gradient(circle at 35% 65%, #fff, #d3d3d3 60%, #8e8e8e); }
+[data-project] .case-pair > div { background: linear-gradient(160deg, #fff 40%, var(--l)); }
+[data-project] .case-pair > div:last-child { background: linear-gradient(155deg, var(--d), #0a0a0a 65%); }
+[data-project] .case-made li { background: var(--l); }
+
+/* does this sound like you, three ways */
+.svc .fit { background: linear-gradient(120deg, #0a0a0a 40%, var(--d)); }
+.svc .fit a b { color: var(--a); }
+.svc .fit a:hover b { color: #0a0a0a; }
+.svc .fit-lines { border-radius: 0; padding: 0; background: none; color: inherit; }
+.svc .inn .fit-lines ul { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.svc .fit-lines a { min-height: 0; flex-direction: row; align-items: center; border: 0; border-top: 2px solid #0a0a0a; border-radius: 0; padding: 30px 6px; background: none; font-size: clamp(23px, 3vw, 42px); letter-spacing: -0.045em; transition: background-color 0.3s, padding 0.5s var(--ease); }
+.svc .fit-lines li:last-child a { border-bottom: 2px solid #0a0a0a; }
+.svc .fit-lines a b { flex: none; border-radius: 999px; padding: 12px 20px; background: #0a0a0a; color: #fff; }
+.svc .fit-lines a:hover { padding-inline: 26px; background: var(--a); transform: none; }
+.svc .fit-lines a:hover b { color: #fff; }
+.svc .fit-bubbles { background: linear-gradient(120deg, #fff 30%, var(--l)); color: #0a0a0a; }
+.svc .fit-bubbles a { border: 2px solid #0a0a0a; border-radius: 28px 28px 28px 4px; background: #fff; }
+.svc .fit-bubbles li:nth-child(2) { margin-top: 34px; }
+.svc .fit-bubbles li:nth-child(2) a { background: #0a0a0a; color: #fff; }
+.svc .fit-bubbles li:nth-child(3) a { background: var(--a); }
+.svc .fit-bubbles a b { color: inherit; }
+.svc .fit-bubbles li:nth-child(n) a:hover { background: var(--d); color: #fff; }
+.svc .fit-bubbles a:hover b { color: #fff; }
+
+/* how we get there, three ways */
+.svc .way-route { background: linear-gradient(155deg, #fff 35%, var(--l)); }
+.svc .way-route li::before { background: var(--a); }
+.svc .way-receive { background: linear-gradient(200deg, var(--d), #0a0a0a 55%); }
+.svc .way-receive i { background: var(--a); }
+.svc .way-steps { grid-template-columns: minmax(0, 1fr); gap: 50px; }
+.svc .way-steps > .way-route { border-radius: 0; padding: 0; background: none; }
+.svc .way-steps .way-route ol { display: grid; grid-template-columns: repeat(5, 1fr); margin: 46px 0 34px; }
+.svc .way-steps .way-route li { padding: 48px 20px 0 0; }
+.svc .way-steps .way-route li:not(:last-child)::after { left: 30px; right: 6px; top: 13px; bottom: auto; width: auto; height: 2px; transform-origin: left; animation-name: draw-across; }
+.svc .way-steps > .way-receive { background: linear-gradient(120deg, #0a0a0a 45%, var(--d)); color: #fff; }
+.svc .way-steps .way-receive ul { grid-template-columns: 1fr 1fr; }
+.svc .way-dark { grid-template-columns: 0.85fr 1.15fr; }
+.svc .way-dark .way-route { order: 2; background: linear-gradient(155deg, #0a0a0a 45%, var(--d)); color: #fff; }
+.svc .way-dark .way-route .button { border-color: #fff; background: #fff; color: #0a0a0a; }
+.svc .way-dark .way-route li::before { border-color: var(--a); background: #0a0a0a; }
+.svc .way-dark .way-route li:not(:last-child)::after { background: var(--a); }
+.svc .way-dark .way-receive { background: linear-gradient(160deg, #fff 45%, var(--l)); color: #0a0a0a; }
+.svc .way-dark .way-receive li { border-color: #8e8e8e; background: none; }
+.svc .way-dark .way-receive i { background: #0a0a0a; color: #fff; }
+.svc .plans > li:nth-child(2) { background: linear-gradient(160deg, var(--l), var(--a)); }
+
+@keyframes sig-up { from { opacity: 0.2; translate: 0 70px; } }
+@keyframes draw-across { from { transform: scaleX(0); } }
+
+@media (max-width: 1000px) {
+  .svc .way-dark { grid-template-columns: minmax(0, 1fr); }
+  .svc .way-steps .way-route ol { grid-template-columns: minmax(0, 1fr); }
+  .svc .way-steps .way-route li { padding: 0 0 26px 46px; }
+  .svc .way-steps .way-route li:not(:last-child)::after { left: 11px; right: auto; top: 28px; bottom: 0; width: 2px; height: auto; transform-origin: top; animation-name: draw-down; }
+  .svc .fit-bubbles li:nth-child(2) { margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .svc .way-steps .way-receive ul { grid-template-columns: minmax(0, 1fr); }
+  .svc .fit-lines a { flex-direction: column; align-items: start; gap: 16px; }
+}

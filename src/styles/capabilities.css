@@ -1,0 +1,55 @@
+/* Our work: six capability cards */
+.caps { padding: 110px 0; }
+.caps h2 { max-width: 12em; margin: 0 0 48px; font-family: var(--font-manrope), sans-serif; font-size: clamp(38px, 4.4vw, 64px); font-weight: 600; line-height: 1; letter-spacing: -0.055em; }
+.caps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.caps article { --line: #d4d4d4; --soft: #efefef; display: flex; flex-direction: column; border-radius: 28px; padding: 28px; background: #fff; color: #0a0a0a; }
+.caps article[data-tone="sky"] { --line: #7fbfe2; --soft: #dff2fd; background: #bfe5fb; }
+.caps article[data-tone="ink"] { --line: #4a4a4a; --soft: #262626; background: #0a0a0a; color: #fff; }
+.caps h3 { margin: 28px 0 8px; font-family: var(--font-manrope), sans-serif; font-size: 25px; font-weight: 600; letter-spacing: -0.035em; }
+.caps article > p { margin: 0; font-size: 16px; line-height: 1.55; opacity: 0.82; }
+.cap-art { display: grid; height: 230px; align-items: center; font-size: 16px; font-weight: 600; }
+.cap-art p { margin: 0; }
+
+.cap-plan { display: grid; height: 100%; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cap-plan div { display: flex; flex-direction: column; gap: 8px; border-radius: 16px; padding: 14px 10px; background: var(--soft); }
+.cap-plan b { padding: 0 4px 4px; }
+.cap-plan span { border-radius: 9px; padding: 12px 9px; background: #fff; font-size: 14px; line-height: 1.25; }
+.cap-plan div:first-child span { background: #0a0a0a; color: #fff; }
+
+.cap-ui { display: grid; gap: 10px; border-radius: 18px; padding: 22px; background: #fff; }
+.cap-field { border: 2px solid #0a0a0a; border-radius: 10px; padding: 13px 14px; color: #5d5d5d; font-weight: 500; }
+.cap-button { position: relative; border-radius: 10px; padding: 14px; background: #0a0a0a; color: #fff; text-align: center; }
+.cap-button svg { position: absolute; right: 22%; bottom: -13px; color: #0a0a0a; }
+
+.cap-code { display: grid; gap: 0; }
+.cap-code p { display: flex; gap: 12px; border-left: 2px solid var(--line); padding: 8px 0 8px 22px; position: relative; font-weight: 500; }
+.cap-code p::before { content: ""; position: absolute; left: -7px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #8c8c8c; }
+.cap-code p:is(:first-child, :last-child)::before { background: var(--sky); }
+.cap-code :is(b, em) { color: var(--sky); font-style: normal; font-weight: 700; }
+
+.cap-ai { display: grid; gap: 12px; border-radius: 18px; padding: 20px; background: var(--soft); }
+.cap-ai small { color: #b4b4b4; font-size: 14px; }
+.cap-ai p { font-weight: 500; line-height: 1.5; }
+.cap-ai div { display: flex; gap: 8px; }
+.cap-ai span { border: 1px solid #6a6a6a; border-radius: 999px; padding: 8px 18px; font-size: 14px; }
+.cap-ai span:last-child { border-color: var(--sky); background: var(--sky); color: #0a0a0a; }
+
+.cap-steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.cap-steps li { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); padding: 14px 0; }
+.cap-steps li:last-child { border: 0; }
+.cap-steps i { display: grid; width: 26px; height: 26px; place-items: center; border: 2px solid #0a0a0a; border-radius: 50%; }
+.cap-steps [data-done="true"] i { background: #0a0a0a; color: #fff; }
+
+.cap-chat { display: grid; gap: 12px; }
+.cap-chat p { max-width: 84%; border-radius: 20px 20px 20px 5px; padding: 15px 18px; background: #fff; line-height: 1.4; }
+.cap-chat p:last-child { justify-self: end; border-radius: 20px 20px 5px 20px; background: #0a0a0a; color: #fff; }
+
+/* product cards: the logo fills the picture */
+.product-logo { display: block; width: 100%; height: auto; border-radius: 28px; }
+
+@media (max-width: 1000px) { .caps-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .caps { padding: 72px 0; }
+  .caps-grid { grid-template-columns: 1fr; }
+  .caps article { padding: 22px; }
+}
