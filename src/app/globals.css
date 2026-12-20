@@ -803,25 +803,10 @@ button {
 .contact-form { display: grid; gap: 20px; border: 1px solid var(--border); background: var(--white); padding: 30px; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .contact-form label,
-.quote-form label { display: grid; gap: 8px; color: #575757; font-size: 12px; font-weight: 750; }
 .contact-form input,
 .contact-form textarea,
-.quote-form input,
-.quote-form textarea,
-.insights-tools input {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 0;
-  background: #fbfbfb;
-  outline: none;
-  padding: 13px 14px;
-  color: var(--text);
-}
 .contact-form input:focus,
 .contact-form textarea:focus,
-.quote-form input:focus,
-.quote-form textarea:focus,
-.insights-tools input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .contact-form button { justify-self: start; }
 
 .detail-includes,
@@ -957,12 +942,9 @@ button {
 .quote-grid { display: grid; grid-template-columns: .65fr 1.35fr; gap: 60px; align-items: start; }
 .quote-grid aside h2 { margin: 0; font-family: var(--font-manrope), sans-serif; font-size: 38px; line-height: 1.1; letter-spacing: -.05em; }
 .quote-grid aside ol { margin: 30px 0 0; padding-left: 18px; color: var(--muted); line-height: 2.2; }
-.quote-form { min-height: 560px; border: 1px solid var(--border); background: var(--white); padding: 32px; }
 .quote-progress { display: grid; grid-template-columns: repeat(6,1fr); gap: 6px; margin-bottom: 38px; }
 .quote-progress span { height: 4px; overflow: hidden; background: var(--border); color: transparent; }
 .quote-progress span.active { background: var(--accent); }
-.quote-form fieldset { min-height: 400px; border: 0; margin: 0; padding: 0; }
-.quote-form legend { margin-bottom: 30px; font-family: var(--font-manrope), sans-serif; font-size: 32px; font-weight: 800; letter-spacing: -.04em; }
 .quote-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 .quote-actions .button-secondary { margin-right: auto; }
 .service-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1214,9 +1196,6 @@ button {
   .article-toc { position: static; }
   .article-feature { height: 300px; }
   .article-meta { flex-wrap: wrap; }
-  .quote-form { padding: 20px; }
-  .quote-form fieldset { min-height: 520px; }
-  .quote-form legend { font-size: 26px; }
   .quote-success { padding: 30px 20px; }
   .not-found-page h1 { font-size: 52px; }
   .not-found-page .page-hero-text > div { flex-direction: column; }

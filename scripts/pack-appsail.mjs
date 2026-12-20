@@ -28,8 +28,10 @@ writeFileSync(
 const allowed = ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "ENQUIRY_TO"];
 const values = existsSync(".env.deploy") ? parseEnv(readFileSync(".env.deploy", "utf8")) : {};
 const env = Object.fromEntries(allowed.filter((key) => values[key]).map((key) => [key, values[key]]));
+// Without a local password, leave out the mail settings so a deployment does not replace the ones saved in Catalyst.
+const mail = env.SMTP_PASS ? { env_variables: env } : {};
 writeFileSync(
   join(out, "app-config.json"),
-  JSON.stringify({ command: "node start.js", build_path: "./", stack: "node20", env_variables: env, memory: 512, scripts: {} }, null, 2),
+  JSON.stringify({ command: "node start.js", build_path: "./", stack: "node20", ...mail, memory: 512, scripts: {} }, null, 2),
 );
-console.log(`Packed ${out}. Mail is ${env.SMTP_PASS ? "configured" : "NOT configured: add SMTP_PASS to .env.deploy"}.`);
+console.log(`Packed ${out}. Mail is ${env.SMTP_PASS ? "configured" : "left as it is in Catalyst: no SMTP_PASS in .env.deploy"}.`);

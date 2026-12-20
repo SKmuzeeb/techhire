@@ -1,4 +1,6 @@
 import { CTAButton } from "./cta-button";
+import { WhatsAppButton } from "./whatsapp";
+import { phoneLink } from "@/lib/contact";
 import { siteConfig } from "@/config/site";
 
 type ContactEnquiryProps = {
@@ -6,6 +8,8 @@ type ContactEnquiryProps = {
   title?: string;
   copy?: string;
   href?: string;
+  /** First message of the WhatsApp button. */
+  whatsapp?: string;
 };
 
 export function ContactEnquiry({
@@ -13,6 +17,7 @@ export function ContactEnquiry({
   title = "Have a project in mind?",
   copy = "Share the outcome you need. We’ll help map the right technical approach.",
   href = "/get-a-quote",
+  whatsapp,
 }: ContactEnquiryProps) {
   return (
     <section className="contact-enquiry">
@@ -24,11 +29,10 @@ export function ContactEnquiry({
         <p>{copy}</p>
         <div className="contact-enquiry-links">
           <CTAButton href={href} variant="secondary">
-            Discuss a project
+            Get a fixed price
           </CTAButton>
-          <a href={`mailto:${siteConfig.contact.email}`}>
-            {siteConfig.contact.email}
-          </a>
+          <WhatsAppButton message={whatsapp} variant="secondary">WhatsApp</WhatsAppButton>
+          <p><a href={phoneLink}>{siteConfig.contact.phone}</a><a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a></p>
         </div>
       </div>
     </section>

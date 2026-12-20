@@ -4,6 +4,7 @@ import type { Build } from "../stage";
 const services = () => import("./services");
 const company = () => import("./company");
 const reading = () => import("./reading");
+const business = () => import("./business");
 
 /** One scene per page, each a different idea. Service, project and article pages use their own slug as the key. */
 export const pageScenes = {
@@ -20,6 +21,15 @@ export const pageScenes = {
   "technical-support": () => services().then((s) => s.repair),
   "seo-optimization": () => services().then((s) => s.lens),
   "ai-automation": () => services().then((s) => s.network),
+  "ecommerce-websites": () => business().then((s) => s.bag),
+  "website-redesign": () => business().then((s) => s.flip),
+  pricing: () => business().then((s) => s.piles),
+  "function-halls": () => business().then((s) => s.hall),
+  "restaurants-cafes-bakeries": () => business().then((s) => s.dinner),
+  "boutiques-salons": () => business().then((s) => s.rail),
+  "how-much-does-a-website-cost-in-india": () => business().then((s) => s.iceberg),
+  "do-i-need-a-website-with-instagram-and-google-maps": () => business().then((s) => s.three),
+  "why-is-my-website-not-showing-on-google": () => business().then((s) => s.hidden),
   hiretarget: () => company().then((s) => s.people),
   hita: () => company().then((s) => s.coach),
   hirenzo: () => company().then((s) => s.voice),

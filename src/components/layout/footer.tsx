@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { areaList, generalMessage, phoneLink, whatsappLink } from "@/lib/contact";
 import { siteConfig } from "@/config/site";
 import { Logo } from "@/components/ui/logo";
 
 const company = [
+  ["Pricing", "/pricing"],
   ["About", "/about"],
   ["Our Work", "/work"],
   ["Our Process", "/process"],
@@ -39,7 +41,7 @@ export function Footer() {
             <ul>{company.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
           </nav>
           {groups.map((group) => (
-            <nav key={group.label} aria-label={`${group.label} services`}>
+            <nav key={group.label} aria-label={group.label}>
               <h2>{group.label}</h2>
               <ul>{group.links.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>
             </nav>
@@ -47,10 +49,12 @@ export function Footer() {
           <address>
             <h2>Contact</h2>
             <ul>
+              <li><a href={phoneLink}>{contact.phone}</a></li>
+              <li><a href={whatsappLink(generalMessage)} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
               <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-              {contact.phone && <li><a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></li>}
-              {contact.whatsapp && <li><a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`}>WhatsApp</a></li>}
               {contact.address && <li>{contact.address}</li>}
+              {contact.hours && <li>{contact.hours}</li>}
+              <li className="foot-areas">{areaList}</li>
               {profiles.map((key) => <li key={key}><a href={social[key]}>{socialNames[key]}</a></li>)}
             </ul>
           </address>

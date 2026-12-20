@@ -2,6 +2,70 @@
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://example.com").replace(/\/$/, "");
 export const isPlaceholderUrl = siteUrl === "https://example.com";
 
+/**
+ * Prices. This is the only place they are written: every card, table, question, message and search label reads them from here.
+ * An empty value is not shown on the site. Fill in: yearlyRenewal, gst, delivery and startingPrices when they are decided.
+ */
+export const pricing = {
+  types: [
+    {
+      id: "standard",
+      name: "Standard",
+      price: 12000,
+      bestFor: "Small shops and new businesses",
+      pages: 5,
+      emails: 5,
+      admin: false,
+      searchConsole: false,
+      payments: "",
+      includes: ["Up to 5 pages", "Domain name and hosting, first year", "WhatsApp, call button and enquiry form", "Up to 5 business email addresses", "Basic SEO", "1 year of support for fixes"],
+    },
+    {
+      id: "premium",
+      name: "Premium",
+      price: 22000,
+      bestFor: "Growing businesses that need more pages",
+      pages: 12,
+      emails: 10,
+      admin: true,
+      searchConsole: true,
+      payments: "One payment provider",
+      includes: ["Up to 12 pages", "Everything in Standard", "Admin panel to change text and photos", "Online payments, one payment provider", "Up to 10 business email addresses", "Google Search Console setup"],
+    },
+    {
+      id: "custom",
+      name: "Custom",
+      price: null,
+      bestFor: "Online shops, booking, billing and special features",
+      pages: null,
+      emails: null,
+      admin: true,
+      searchConsole: true,
+      payments: "Yes",
+      includes: ["As many pages as you need", "Everything in Premium", "Online shop, with products and orders", "Booking and billing", "Special features for your work", "Email addresses as needed"],
+    },
+  ],
+  /** Included in all three, the same way. */
+  always: [
+    "Domain name, first year",
+    "Hosting, first year",
+    "Works well on phones",
+    "WhatsApp, call button and enquiry form",
+    "Google Maps and social media links",
+    "Secure https address (SSL)",
+    "Basic SEO",
+  ],
+  support: "1 year",
+  /** Cost of each year after the first, for example "₹0,000 a year". */
+  yearlyRenewal: "",
+  /** For example "Prices include GST." or "GST is extra." */
+  gst: "",
+  /** Normal time for a Standard website, for example "2 weeks". */
+  delivery: "",
+  /** Other services that have a starting price, in rupees. Services not listed say "Fixed price after a short call". */
+  startingPrices: {} as Record<string, number>,
+};
+
 export const siteConfig = {
   name: "Technicians",
   legalName: "Technicians Software & IT Solutions",
@@ -15,15 +79,10 @@ export const siteConfig = {
   commitments: {
     heroNote: "One fixed price, in writing, before any work starts.",
     steps: [
-      { title: "Tell us what you need.", copy: "A few questions, online. A rough idea is enough." },
-      { title: "Get one fixed price.", copy: "We write down what is included and what it costs." },
-      { title: "Watch it take shape.", copy: "We build in stages, and you try each one before the next." },
-    ],
-    promises: [
-      { title: "One price, in writing.", copy: "You approve the scope and cost before we start. Any change is priced before it is made." },
-      { title: "It belongs to you.", copy: "Your code, domain and hosting account, in your name unless we agree otherwise in writing." },
-      { title: "You talk to engineers.", copy: "The people who answer your questions are the people building the product." },
-      { title: "We stay after launch.", copy: "Choose a care plan, or take the handover notes and run it yourself." },
+      { title: "Tell us about your business.", copy: "Call, send a WhatsApp message or fill in the form. A rough idea is enough." },
+      { title: "Get one fixed price.", copy: "We write down the pages, what is included and what it costs. You say yes or no." },
+      { title: "Send your text and photos.", copy: "Photos from your phone are fine to start with. We build, and you look at it on your own phone." },
+      { title: "Go live.", copy: "We connect your domain and check everything. Then we help with fixes for 1 year." },
     ],
   },
   url: siteUrl,
@@ -33,9 +92,14 @@ export const siteConfig = {
   /** Empty values are not shown on the site. */
   contact: {
     email: "contact@hiretarget.in",
-    phone: "",
-    whatsapp: "",
+    phone: "+91 93906 16782",
+    /** Country code and number, digits only. */
+    whatsapp: "919390616782",
     address: "",
+    /** For example "Monday to Saturday, 10 am to 7 pm". */
+    hours: "",
+    city: "Hyderabad",
+    areas: ["Hyderabad", "Vijayawada", "Guntur"],
   },
   team: [
     { name: "Muzeeb", initials: "MZ", role: "CEO & Founder", expertise: "Business leadership and full-stack engineering", accent: "#0a0a0a" },
@@ -63,6 +127,8 @@ export const siteConfig = {
             { label: "Corporate Websites", href: "/services/corporate-websites" },
             { label: "Portfolio Websites", href: "/services/portfolio-websites" },
             { label: "Landing Pages", href: "/services/landing-pages" },
+            { label: "Online Shops", href: "/services/ecommerce-websites" },
+            { label: "Website Redesign", href: "/services/website-redesign" },
             { label: "Custom Web Applications", href: "/services/custom-web-applications" },
           ],
         },
@@ -82,8 +148,17 @@ export const siteConfig = {
             { label: "AI Integration and Automation", href: "/services/ai-automation" },
           ],
         },
+        {
+          label: "Business types",
+          links: [
+            { label: "Function Halls", href: "/industries/function-halls" },
+            { label: "Restaurants, Cafes, Bakeries", href: "/industries/restaurants-cafes-bakeries" },
+            { label: "Boutiques and Salons", href: "/industries/boutiques-salons" },
+          ],
+        },
       ],
     },
+    { label: "Pricing", href: "/pricing" },
     { label: "Our Work", href: "/work" },
     { label: "About", href: "/about" },
     { label: "Insights", href: "/insights" },

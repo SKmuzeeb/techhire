@@ -5,6 +5,8 @@ export type Project = {
   slug: "hiretarget" | "hita" | "hirenzo";
   category: string;
   description: string;
+  /** One sentence for the home page. */
+  short: string;
   problem: string;
   solution: string;
   stack: string[];
@@ -24,6 +26,7 @@ export const projects: Project[] = [
     slug: "hiretarget",
     category: "Recruitment platform",
     description: "The home of two connected hiring products: one that runs first-round interviews for companies, and one that helps candidates prepare for them.",
+    short: "Interviews for companies, practice for candidates.",
     problem: "Companies and candidates meet the same interview from opposite sides, usually through tools that were never designed together.",
     solution: "One platform and one public site that explains both products, with a guided assistant and direct routes into each application.",
     stack: ["Node.js", "JavaScript", "HTML and CSS", "Zoho Catalyst"],
@@ -43,6 +46,7 @@ export const projects: Project[] = [
     slug: "hita",
     category: "AI product for candidates",
     description: "An AI career coach. Candidates check a resume, practise interviews out loud, take coding rounds and track where they stand.",
+    short: "An AI coach for interview practice.",
     problem: "Interview practice is hard to do alone, and most feedback arrives after the interview that mattered.",
     solution: "Voice practice, resume checks and coaching in one guided workspace, with feedback the candidate can read and act on.",
     stack: ["React", "TypeScript", "Node.js", "AI APIs"],
@@ -63,6 +67,7 @@ export const projects: Project[] = [
     slug: "hirenzo",
     category: "AI recruitment platform",
     description: "An AI interviewer for companies. It runs the first round by voice, scores each answer with the sentence it relied on, and leaves the decision to a person.",
+    short: "An AI interviewer for the first round.",
     problem: "First-round interviews take senior time, and notes from different interviewers are difficult to compare.",
     solution: "Structured voice interviews, scores tied to quoted evidence, and a searchable review inbox where a person makes every decision.",
     stack: ["React", "TypeScript", "Node.js", "Fastify", "MongoDB"],

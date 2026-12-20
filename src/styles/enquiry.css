@@ -48,11 +48,16 @@
 .contact-open { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 60px; align-items: start; padding-block: 100px; scroll-margin-top: 40px; }
 .contact-open > div > h2 { margin: 0 0 18px; font-family: var(--font-manrope), sans-serif; font-size: clamp(34px, 3.6vw, 52px); font-weight: 600; line-height: 1.04; letter-spacing: -0.05em; }
 .contact-open > div:first-child > p { margin: 0 0 26px; font-size: 17px; line-height: 1.65; }
-.contact-open ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-.contact-open li > * { display: block; border: 2px solid #0a0a0a; border-radius: 18px; padding: 18px 20px; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; transition: background-color 0.2s, color 0.2s; }
-.contact-open li a:hover { background: #0a0a0a; color: #fff; }
+.ways { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ways a { display: flex; height: 100%; align-items: center; gap: 18px; border: 2px solid #0a0a0a; border-radius: 18px; padding: 16px 20px; background: #fff; font-size: 17px; overflow-wrap: anywhere; transition: background-color 0.2s, color 0.2s; }
+.ways svg { flex: none; }
+.ways b { display: block; font-size: 15px; font-weight: 600; opacity: 0.75; }
+.ways a:hover { background: #0a0a0a; color: #fff; }
+.quote-open .ways { grid-template-columns: repeat(3, 1fr); margin-bottom: 18px; }
+.contact-open > div > .contact-where { margin: 24px 0 0; font-size: 17px; line-height: 1.6; }
 
 @media (max-width: 900px) {
+  .quote-open .ways { grid-template-columns: minmax(0, 1fr); }
   .contact-open { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 64px; }
   .ask-two { grid-template-columns: 1fr; }
 }

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { CTAButton } from "@/components/ui/cta-button";
 import type { Service } from "@/data/services";
 import type { ServiceLook } from "@/data/service-looks";
 import "@/styles/inner.css";
@@ -50,26 +49,13 @@ export function Situations({ items, service, look = "cards" }: { items: string[]
   );
 }
 
-const route = [
-  ["Understand", "You explain the goal. We ask about what is missing."],
-  ["Agree", "Scope and one fixed price, in writing."],
-  ["Build", "Working pieces you can open and comment on."],
-  ["Check", "Tested on real devices, by a person."],
-  ["Hand over", "Live, documented and in your name."],
-] as const;
-
-/** How the work runs, beside what the client receives at the end. */
-export function Approach({ receive, look = "card" }: { receive: string[]; look?: ServiceLook["way"] }) {
+/** What the client has in hand at the end. */
+export function Receive({ items, look = "card" }: { items: string[]; look?: ServiceLook["way"] }) {
   return (
-    <section className={`inn container way way-${look}`}>
-      <div className="way-route">
-        <h2>How we get there</h2>
-        <ol>{route.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}</ol>
-        <CTAButton href="/process" variant="secondary">See the full process</CTAButton>
-      </div>
+    <section className={`inn inn-tight container way way-${look}`}>
       <div className="way-receive">
         <h2>What you receive</h2>
-        <ul>{receive.map((item) => <li key={item}><i aria-hidden="true"><Check size={16} strokeWidth={3} /></i>{item}</li>)}</ul>
+        <ul>{items.map((item) => <li key={item}><i aria-hidden="true"><Check size={16} strokeWidth={3} /></i>{item}</li>)}</ul>
       </div>
     </section>
   );

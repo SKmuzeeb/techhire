@@ -1,9 +1,10 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, useRef, useState } from "react";
-import { Bot, BriefcaseBusiness, Building2, Check, Gauge, Globe, Images, LayoutDashboard, MousePointerClick, Rocket, Search, Send, Wrench, type LucideIcon } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { Bot, BriefcaseBusiness, Building2, Check, Gauge, Globe, Images, LayoutDashboard, MousePointerClick, Paintbrush, Rocket, Search, Send, ShoppingBag, Wrench, type LucideIcon } from "lucide-react";
+import { pricing, siteConfig } from "@/config/site";
+import { rupees } from "@/lib/contact";
 import { services, type Service } from "@/data/services";
 import "@/styles/enquiry.css";
 
@@ -12,6 +13,8 @@ const icons: Record<Service["slug"], LucideIcon> = {
   "corporate-websites": Building2,
   "portfolio-websites": Images,
   "landing-pages": MousePointerClick,
+  "ecommerce-websites": ShoppingBag,
+  "website-redesign": Paintbrush,
   "custom-web-applications": LayoutDashboard,
   "domain-management": Globe,
   "hosting-deployment": Rocket,
@@ -20,7 +23,7 @@ const icons: Record<Service["slug"], LucideIcon> = {
   "seo-optimization": Search,
   "ai-automation": Bot,
 };
-const budgets = ["Not sure yet", "Under $500", "$500 to $2,000", "$2,000 to $5,000", "$5,000 or more"];
+const budgets = ["Not sure yet", ...pricing.types.map(({ name, price }) => (price ? `${name}, ${rupees(price)}` : name))];
 const timelines = ["As soon as possible", "Within a month", "1 to 3 months", "No fixed date"];
 
 /** Ticks the service named in the address, for example /get-a-quote?service=landing-pages. */
@@ -63,6 +66,20 @@ export function EnquiryForm({ full = false }: { full?: boolean }) {
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
   const result = useRef<HTMLDivElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+
+  // On smaller screens the WhatsApp button steps aside while it would sit on the form.
+  useEffect(() => {
+    const element = form.current;
+    if (!element) return;
+    const page = document.documentElement;
+    const watch = new IntersectionObserver(([entry]) => page.toggleAttribute("data-form", entry.isIntersecting), { rootMargin: "-82% 0px 0px 0px" });
+    watch.observe(element);
+    return () => {
+      watch.disconnect();
+      page.removeAttribute("data-form");
+    };
+  }, [state]);
 
   const submit = async (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -98,7 +115,7 @@ export function EnquiryForm({ full = false }: { full?: boolean }) {
   }
 
   return (
-    <form className="ask" onSubmit={submit}>
+    <form className="ask" onSubmit={submit} ref={form}>
       {full && (
         <fieldset>
           <legend>What do you need? <em>choose one or more</em></legend>
@@ -117,7 +134,7 @@ export function EnquiryForm({ full = false }: { full?: boolean }) {
         </label>
         <label className="ask-trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </fieldset>
-      {full && <div className="ask-two"><Choices name="budget" label="Budget" options={budgets} /><Choices name="timeline" label="When do you need it?" options={timelines} /></div>}
+      {full && <div className="ask-two"><Choices name="budget" label="Which price type fits?" options={budgets} /><Choices name="timeline" label="When do you need it?" options={timelines} /></div>}
       <div className="ask-end">
         <button type="submit" className="button button-primary" disabled={state === "sending"}>
           <span>{state === "sending" ? "Sending" : full ? "Send my request" : "Send message"}</span><Send aria-hidden="true" size={17} />

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { ContactEnquiry } from "@/components/ui/contact-enquiry";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -19,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = articles.find((item) => item.slug === slug);
-  return article ? { title: article.title, description: article.excerpt } : {};
+  return article ? { title: article.seoTitle ?? article.title, description: article.excerpt } : {};
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -52,6 +54,14 @@ export default async function ArticlePage({ params }: Props) {
           {article.sections.map(({ heading, text }) => (
             <section id={anchor(heading)} key={heading}><h2>{heading}</h2>{text.map((line) => <p key={line}>{line}</p>)}</section>
           ))}
+          {article.next && <ul className="read-next">{article.next.map(({ label, href }) => <li key={href}><Link href={href}>{label}<ArrowRight aria-hidden="true" size={20} /></Link></li>)}</ul>}
+          {article.sources && (
+            <section className="read-sources" id="sources">
+              <h2>Sources</h2>
+              <ul>{article.sources.map(({ name, href }) => <li key={href}><a href={href} target="_blank" rel="noopener noreferrer">{name}<span className="sr"> (opens in a new tab)</span><ArrowUpRight aria-hidden="true" size={17} /></a></li>)}</ul>
+              <p>Checked on {readable(article.updated)}. Prices and rules of other companies can change.</p>
+            </section>
+          )}
         </div>
       </article>
       <div className="container page-contact-wrap"><ContactEnquiry eyebrow="Want help with this?" title="Show us your website. We will tell you where to begin." /></div>

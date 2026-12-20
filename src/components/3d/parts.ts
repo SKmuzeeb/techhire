@@ -9,8 +9,17 @@ export const palette = { studio: "#eaeaea", black: "#050505", ink: "#0a0a0a" };
 export function createRenderer(canvas: HTMLCanvasElement) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.NeutralToneMapping;
+  // Asking for shader errors makes the page wait for the graphics driver.
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
   return renderer;
 }
+
+/** Prepares every material in the background. Gives up waiting after a moment, because a late frame is better than an empty one. */
+export const prepare = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera) =>
+  Promise.race([renderer.compileAsync(scene, camera), new Promise((resolve) => setTimeout(resolve, 2500))]);
+
+/** Lets the page scroll and react between two heavy steps. */
+export const breathe = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 export function studioLight(renderer: THREE.WebGLRenderer, scene: THREE.Scene, intensity: number) {
   const generator = new THREE.PMREMGenerator(renderer);
@@ -126,33 +135,6 @@ export function serverBlade(m: Materials, w = 2.7, h = 0.5, d = 1.6) {
   return group;
 }
 
-export function testPlate(material: THREE.Material, w: number, h: number, depth: number, hole: number, pitch: number, centre = 0) {
-  const shape = new THREE.Shape();
-  const r = Math.min(w, h) * 0.07;
-  shape.moveTo(-w / 2 + r, -h / 2);
-  shape.lineTo(w / 2 - r, -h / 2).absarc(w / 2 - r, -h / 2 + r, r, -Math.PI / 2, 0, false);
-  shape.lineTo(w / 2, h / 2 - r).absarc(w / 2 - r, h / 2 - r, r, 0, Math.PI / 2, false);
-  shape.lineTo(-w / 2 + r, h / 2).absarc(-w / 2 + r, h / 2 - r, r, Math.PI / 2, Math.PI, false);
-  shape.lineTo(-w / 2, -h / 2 + r).absarc(-w / 2 + r, -h / 2 + r, r, Math.PI, Math.PI * 1.5, false);
-  const cut = (x: number, y: number, radius: number) => shape.holes.push(new THREE.Path().absarc(x, y, radius, 0, Math.PI * 2, true) as THREE.Path);
-  if (centre) cut(0, 0, centre);
-  const columns = Math.floor((w - pitch) / pitch);
-  const rows = Math.floor((h - pitch) / pitch);
-  for (let i = 0; i <= columns; i++) {
-    for (let j = 0; j <= rows; j++) {
-      const x = (i - columns / 2) * pitch;
-      const y = (j - rows / 2) * pitch;
-      if (centre && Math.hypot(x, y) < centre + hole * 2.2) continue;
-      cut(x, y, hole);
-    }
-  }
-  const geometry = new THREE.ExtrudeGeometry(shape, {
-    depth, bevelEnabled: true, bevelSize: depth * 0.15, bevelThickness: depth * 0.15, bevelSegments: 2, curveSegments: centre ? 20 : 12,
-  });
-  geometry.translate(0, 0, -depth / 2);
-  return new THREE.Mesh(geometry, material);
-}
-
 /** The sample interface, cut into real components so the screen can assemble and open. Pixels on a 1200 x 820 sheet. */
 export const uiPieces = [
   { x: 0, y: 0, w: 230, h: 820 },
@@ -186,18 +168,18 @@ export function interfaceTexture() {
     c.fillRect(0, 0, 1200, 820);
     c.fillStyle = "#0a0a0a";
     c.fillRect(0, 0, 230, 820);
-    text("Operations", 28, 66, 28, "#ffffff");
+    text("Your Shop", 28, 66, 28, "#ffffff");
     pill(16, 104, 198, 54, 10, "#ffffff");
-    ["Requests", "Schedule", "Customers", "Documents", "Reports", "Access"].forEach((item, i) => text(item, 34, 139 + i * 62, 21, i ? "#b7b7b7" : palette.ink));
-    text("Requests", 280, 92, 48, palette.ink);
+    ["Enquiries", "Bookings", "Customers", "Photos", "Prices", "Pages"].forEach((item, i) => text(item, 34, 139 + i * 62, 21, i ? "#b7b7b7" : palette.ink));
+    text("Enquiries", 280, 92, 48, palette.ink);
     pill(940, 46, 212, 58, 29, palette.ink);
-    text("New request", 1046, 83, 22, "#ffffff", "center");
+    text("Add new", 1046, 83, 22, "#ffffff", "center");
     pill(250, 150, 350, 190, 0, "#dcdcdc");
-    [["18", "Waiting for review", 280], ["42", "In progress", 650], ["7", "Due today", 940]].forEach(([n, t, x]) => {
+    [["18", "New today", 280], ["42", "Answered", 650], ["7", "Bookings", 940]].forEach(([n, t, x]) => {
       text(String(n), Number(x), 246, 74, palette.ink);
       text(String(t), Number(x), 300, 22, "#5e5e5e");
     });
-    [["R-1042", "Site survey, north building", "Needs approval"], ["R-1041", "Supplier onboarding", "In progress"], ["R-1039", "Replace access cards", "In progress"], ["R-1036", "Quarterly stock count", "Scheduled"]].forEach(([id, title, status], i) => {
+    [["10:42", "Is the 14th free for a wedding?", "New"], ["10:15", "Price of the red silk saree", "Answered"], ["09:50", "Table for six on Saturday", "Booked"], ["09:20", "Do you deliver to Guntur?", "Answered"]].forEach(([id, title, status], i) => {
       const y = 420 + i * 114;
       text(id, 280, y, 22, "#5e5e5e");
       text(title, 400, y, 25, palette.ink);

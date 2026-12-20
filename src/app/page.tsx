@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { CustomSoftware, Hero, Makers, Services, StartSafely } from "@/components/home/opening";
-import { Care, FinalCall, FromCallToLaunch, Questions, Reasons, Supervision, Work } from "@/components/home/evidence";
+import { ForYourBusiness, Hero, Prices, Services, StartSafely } from "@/components/home/opening";
+import { FinalCall, Questions, Work } from "@/components/home/evidence";
 import { Flight } from "@/components/home/flight";
+import { siteConfig } from "@/config/site";
+import { areaList, lowestPrice } from "@/lib/contact";
 import { PageMotion } from "@/components/motion/page-motion";
 import "@/styles/home.css";
 import "@/styles/home-evidence.css";
 import "@/styles/home-motion.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Website Development, Repair and Tech Support | Technicians" },
-  description:
-    "We build, repair and look after business websites, portfolios and web applications. One fixed price in writing before any work starts.",
+  title: { absolute: `Web Development Company in ${siteConfig.contact.city} | ${siteConfig.name}` },
+  description: `We build websites for shops, function halls, restaurants and offices in ${areaList}. From ${lowestPrice}, with one fixed price in writing before any work starts.`,
 };
 
 export default function Home() {
@@ -18,16 +19,12 @@ export default function Home() {
     <div className="home">
       <PageMotion />
       <Hero />
+      <Prices />
       <StartSafely />
-      <CustomSoftware />
+      <ForYourBusiness />
       <Services />
-      <Work />
       <Flight />
-      <Makers />
-      <FromCallToLaunch />
-      <Reasons />
-      <Supervision />
-      <Care />
+      <Work />
       <Questions />
       <FinalCall />
     </div>

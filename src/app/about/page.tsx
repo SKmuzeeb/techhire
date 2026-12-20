@@ -17,9 +17,7 @@ export default function AboutPage() {
       <section className="inn container inn-split">
         <h2>Small enough to stay close. Experienced enough to handle complexity.</h2>
         <div>
-          <p>Many businesses do not have a technical department. They have work to do, and they need somebody who understands the website, the software behind it and the problem in front of them.</p>
-          <p>So we keep architecture, development, testing and support in one team. The people you speak to are the people doing the work. When something breaks, you do not have to explain it three times.</p>
-          <p>We use AI to speed up routine steps such as drafts, checks and repetitive changes. An engineer reads the result and decides what goes into your product.</p>
+          <p>We keep architecture, development, testing and support in one team. The people you speak to are the people doing the work. When something breaks, you do not have to explain it three times.</p>
         </div>
       </section>
       <section className="inn inn-tight container">

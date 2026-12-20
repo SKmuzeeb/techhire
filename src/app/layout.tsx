@@ -12,6 +12,7 @@ import { CookieConsent } from "@/components/layout/cookie-consent";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { Intro } from "@/components/ui/logo";
+import { WhatsAppFloat } from "@/components/ui/whatsapp";
 import { siteConfig } from "@/config/site";
 import { services } from "@/data/services";
 
@@ -28,14 +29,14 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Website Development, Repair and Tech Support | Technicians",
+    default: siteConfig.legalName,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.promise,
   // "./" resolves to the address of each page, so every page is its own canonical.
   alternates: { canonical: "./" },
   // Title and description are left out on purpose: social cards then use each page's own.
-  openGraph: { type: "website", locale: "en_US", url: "./", siteName: siteConfig.name },
+  openGraph: { type: "website", locale: "en_IN", url: "./", siteName: siteConfig.name },
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || undefined },
   twitter: { card: "summary_large_image" },
 };
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CookieConsent />
         <Analytics />
         <BackToTop />
+        <WhatsAppFloat />
         <JsonLd
           data={{
             "@graph": [
@@ -70,6 +72,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 logo: `${siteConfig.url}/icon.svg`,
                 description: siteConfig.promise,
                 email: siteConfig.contact.email,
+                telephone: siteConfig.contact.phone.replace(/\s/g, ""),
+                address: { "@type": "PostalAddress", addressLocality: siteConfig.contact.city, addressCountry: "IN" },
+                areaServed: siteConfig.contact.areas.map((name) => ({ "@type": "City", name })),
                 sameAs: Object.values(siteConfig.social).filter(Boolean),
                 makesOffer: services.map((service) => ({
                   "@type": "Offer",

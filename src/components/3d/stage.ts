@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { box, createMaterials, createRenderer, disposeScene, palette, studioLight } from "./parts";
+import { box, breathe, createMaterials, createRenderer, disposeScene, prepare, palette, studioLight } from "./parts";
 
 export type SceneHandle = { start(): void; stop(): void; dispose(): void };
 /** Cursor in scene units, measured from the centre of the region. Drifts back to 0,0 when the cursor leaves. */
@@ -123,13 +123,15 @@ export function runner(renderer: THREE.WebGLRenderer, draw: (dt: number) => void
   };
 }
 
-export function createStage(canvas: HTMLCanvasElement, area: HTMLElement, region: HTMLElement, build: Build): SceneHandle {
+export async function createStage(canvas: HTMLCanvasElement, area: HTMLElement, region: HTMLElement, build: Build): Promise<SceneHandle> {
   const renderer = createRenderer(canvas);
+  await breathe();
   const { scene, freeLight } = studioScene(renderer);
   const camera = new THREE.PerspectiveCamera(32, 2, 0.1, 120);
   const root = new THREE.Group();
   const holder = group(root);
   scene.add(holder);
+  await breathe();
   const update = build({ root, m: stageMaterials() });
   castShadows(root);
 
@@ -162,6 +164,10 @@ export function createStage(canvas: HTMLCanvasElement, area: HTMLElement, region
   const fit = () => {
     if (frameRegion(renderer, camera, area, region)) draw(0);
   };
+  // The still picture stays until every material is ready, so nothing freezes.
+  frameRegion(renderer, camera, area, region);
+  await breathe();
+  await prepare(renderer, scene, camera);
   const observer = new ResizeObserver(fit);
   observer.observe(area);
   fit();

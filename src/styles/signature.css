@@ -9,6 +9,11 @@
 [data-service="website-maintenance"] { --a: #f6bd4a; --d: #7d5206; --l: #fdebc4; }
 [data-service="technical-support"] { --a: #ff7a6b; --d: #941f15; --l: #ffd6d1; }
 [data-service="seo-optimization"] { --a: #c3e04b; --d: #4c5e05; --l: #eef8c4; }
+[data-service="ecommerce-websites"] { --a: #f4d944; --d: #5e5200; --l: #fbf3b8; }
+[data-service="website-redesign"] { --a: #c4ccd3; --d: #39424a; --l: #e6eaed; }
+[data-service="function-halls"] { --a: #f2b65c; --d: #7a1d2b; --l: #fae5c8; }
+[data-service="restaurants-cafes-bakeries"] { --a: #ff8f52; --d: #7c1f12; --l: #ffdcc6; }
+[data-service="boutiques-salons"] { --a: #f593b3; --d: #7d2148; --l: #fbd8e2; }
 [data-service="ai-automation"] { --a: #cf9aff; --d: #5c1d8f; --l: #eedcff; }
 
 .svc .inn-split > div > p:first-child { border-left: 6px solid var(--a); padding-left: 22px; font-size: 21px; font-weight: 500; }
@@ -49,39 +54,19 @@
 .svc .fit-bubbles li:nth-child(n) a:hover { background: var(--d); color: #fff; }
 .svc .fit-bubbles a:hover b { color: #fff; }
 
-/* how we get there, three ways */
-.svc .way-route { background: linear-gradient(155deg, #fff 35%, var(--l)); }
-.svc .way-route li::before { background: var(--a); }
+/* what you receive */
 .svc .way-receive { background: linear-gradient(200deg, var(--d), #0a0a0a 55%); }
 .svc .way-receive i { background: var(--a); }
-.svc .way-steps { grid-template-columns: minmax(0, 1fr); gap: 50px; }
-.svc .way-steps > .way-route { border-radius: 0; padding: 0; background: none; }
-.svc .way-steps .way-route ol { display: grid; grid-template-columns: repeat(5, 1fr); margin: 46px 0 34px; }
-.svc .way-steps .way-route li { padding: 48px 20px 0 0; }
-.svc .way-steps .way-route li:not(:last-child)::after { left: 30px; right: 6px; top: 13px; bottom: auto; width: auto; height: 2px; transform-origin: left; animation-name: draw-across; }
-.svc .way-steps > .way-receive { background: linear-gradient(120deg, #0a0a0a 45%, var(--d)); color: #fff; }
-.svc .way-steps .way-receive ul { grid-template-columns: 1fr 1fr; }
-.svc .way-dark { grid-template-columns: 0.85fr 1.15fr; }
-.svc .way-dark .way-route { order: 2; background: linear-gradient(155deg, #0a0a0a 45%, var(--d)); color: #fff; }
-.svc .way-dark .way-route .button { border-color: #fff; background: #fff; color: #0a0a0a; }
-.svc .way-dark .way-route li::before { border-color: var(--a); background: #0a0a0a; }
-.svc .way-dark .way-route li:not(:last-child)::after { background: var(--a); }
 .svc .way-dark .way-receive { background: linear-gradient(160deg, #fff 45%, var(--l)); color: #0a0a0a; }
 .svc .way-dark .way-receive li { border-color: #8e8e8e; background: none; }
 .svc .way-dark .way-receive i { background: #0a0a0a; color: #fff; }
-.svc .plans > li:nth-child(2) { background: linear-gradient(160deg, var(--l), var(--a)); }
 
-@keyframes sig-up { from { opacity: 0.2; translate: 0 70px; } }
+@keyframes sig-up { from { translate: 0 70px; } }
 @keyframes draw-across { from { transform: scaleX(0); } }
 
 @media (max-width: 1000px) {
-  .svc .way-dark { grid-template-columns: minmax(0, 1fr); }
-  .svc .way-steps .way-route ol { grid-template-columns: minmax(0, 1fr); }
-  .svc .way-steps .way-route li { padding: 0 0 26px 46px; }
-  .svc .way-steps .way-route li:not(:last-child)::after { left: 11px; right: auto; top: 28px; bottom: 0; width: 2px; height: auto; transform-origin: top; animation-name: draw-down; }
   .svc .fit-bubbles li:nth-child(2) { margin-top: 0; }
 }
 @media (max-width: 640px) {
-  .svc .way-steps .way-receive ul { grid-template-columns: minmax(0, 1fr); }
   .svc .fit-lines a { flex-direction: column; align-items: start; gap: 16px; }
 }

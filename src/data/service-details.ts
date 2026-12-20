@@ -1,4 +1,8 @@
+import { lowestPrice, premiumPrice } from "@/lib/contact";
+import { pricing } from "@/config/site";
 import type { Service } from "./services";
+
+const [standard, premium] = pricing.types;
 
 /** The written content of each service page. Plain words, one idea per line. */
 export type ServiceDetail = {
@@ -17,9 +21,9 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
     heading: "A website that explains you in seconds.",
     lead: [
       "Most people decide whether to stay on a website before they scroll. So we start with the first screen: what you do, who it is for, and what to do next. Everything else on the page supports that.",
-      "Then we build it properly. Our websites are written in Next.js and React, load quickly on ordinary phones, and give search engines clean pages to read. You can change text and images later without calling a developer for every comma.",
+      "Then we build it properly. Our websites are written in Next.js and React, load quickly on ordinary phones, and give search engines clean pages to read. With the Premium type you change text and photos yourself.",
     ],
-    fit: ["You have no website, or one you are embarrassed to share", "Your site looks fine but nobody contacts you from it", "You need a new design without losing the pages people already find"],
+    fit: ["You have no website yet", "People ask for your website and you send an Instagram link", "Your site looks fine but nobody contacts you from it"],
     includes: [
       ["Page planning", "We list the pages you need and what each one must achieve, before any design starts."],
       ["Design for every screen", "Phone, tablet and desktop layouts are designed together, so nothing is squeezed in afterwards."],
@@ -30,12 +34,12 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
     ],
     receive: ["The finished website, live on your domain", "The source code, in your account", "A short guide to changing your content", "A list of every service the site depends on and who owns it"],
     faqs: [
-      ["How much does a website cost?", "It depends on the number of pages, the design work and any special features. Send us a short brief and you get one fixed price in writing before work starts."],
-      ["Can you redesign my existing website?", "Yes. We first check which pages already bring visitors, keep their addresses or redirect them, and then improve the design and speed."],
+      ["How much does a website cost?", `Our websites start from ${lowestPrice} for up to ${standard.pages} pages. Up to ${premium.pages} pages with an admin panel and online payments is ${premiumPrice}. Shops, booking and billing get a fixed price after a short call.`],
+      ["What do you need from me?", "The name of your business, your phone number and address, a few lines about what you do, and photos. Phone photos are fine to start. We help you put the words in order."],
       ["Will my website work on phones?", "Yes. We design and test the phone version alongside the desktop version, not after it."],
-      ["Can I update the website myself?", "If you want to, yes. We agree which parts you will edit and set up a simple way to do it. You can also send changes to us under a maintenance plan."],
+      ["Can I update the website myself?", "Yes, with the admin panel in the Premium type. You log in, change the text or the photo and save. With Standard, you send us the change and we tell you first if it has a cost."],
     ],
-    related: ["corporate-websites", "seo-optimization", "website-maintenance"],
+    related: ["website-redesign", "ecommerce-websites", "seo-optimization"],
   },
   "corporate-websites": {
     heading: "One clear voice for the whole company.",
@@ -78,8 +82,9 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
     ],
     receive: ["A portfolio website on your own domain", "A repeatable layout for new projects", "Images prepared for web and social sharing", "Search titles for your name, your field and your city"],
     faqs: [
+      ["What does a portfolio website cost?", `Ours start from ${lowestPrice} for up to ${standard.pages} pages. If you want to add projects yourself, choose Premium at ${premiumPrice}, because it has the admin panel.`],
       ["How many projects should I show?", "Fewer than you think. Five strong ones usually say more than twenty mixed ones. We help you choose."],
-      ["Can I add projects myself?", "Yes. Each project follows the same layout, so adding one means filling in the text and choosing images."],
+      ["Can I add projects myself?", "Yes, with the admin panel in the Premium type. Each project follows the same layout, so adding one means filling in the text and choosing images."],
       ["What if client work is confidential?", "You can describe the problem and your role without names, or keep selected projects behind a private link."],
       ["Will people find me on Google by name?", "We set up the titles, descriptions and structured data that help search engines connect the site to you. How quickly and how high it appears is decided by Google."],
     ],
@@ -102,12 +107,64 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
     ],
     receive: ["A finished landing page on your domain or a subdomain", "A working form connected to your inbox or CRM", "Tracking for the one action that matters", "A list of ideas to test next"],
     faqs: [
+      ["What does a landing page cost?", "It gets a fixed price after a short call. One page with a form is little work. Two languages, a payment or a connection to your advert account make it more."],
       ["How is a landing page different from a website?", "A website helps many visitors do many things. A landing page helps one kind of visitor do one thing."],
       ["Can you connect it to my adverts and email tools?", "Yes. We connect the form to the tools you use and pass along the campaign each enquiry came from."],
       ["Do you guarantee a conversion rate?", "No. It depends on the offer, the audience and the traffic. We build it carefully, measure it honestly and improve it."],
       ["Can I reuse the page for other campaigns?", "Yes. We can build it as a template so the next campaign needs only new words and images."],
     ],
     related: ["website-development", "seo-optimization", "portfolio-websites"],
+  },
+  "ecommerce-websites": {
+    heading: "The shop is half the work. The orders are the other half.",
+    lead: [
+      "Buying should take less than a minute on a phone: choose, pay by UPI or card, done. Every extra step loses people who were ready to buy.",
+      "Then comes your side. Each order must reach the right person, the stock must go down and the customer must hear from you. We plan both sides before we draw the first page, so the shop still works on your busiest day.",
+    ],
+    fit: ["You take orders on WhatsApp and lose track of them", "You sell on marketplaces and want your own customers", "You have a shop in town and people ask if you deliver"],
+    includes: [
+      ["Products", "Photos, sizes, colours and prices, in groups people understand."],
+      ["Payments", "UPI, cards and net banking through a payment provider, and cash on delivery if you want it."],
+      ["Stock", "The number goes down with every order. Sold out means sold out."],
+      ["Delivery", "Charges by weight, area or order value, and a message when the parcel leaves."],
+      ["Orders in one place", "New, packed, sent and returned, with a bill for each one."],
+      ["Your own control", "Add products, change prices and start an offer from the admin panel."],
+    ],
+    receive: ["A working shop on your own domain", "A test order made and refunded before launch", "The payment account in your business name", "A short guide for adding products and handling orders"],
+    faqs: [
+      ["How much does an online shop cost?", "It depends on the number of products, how you deliver and what it must connect to. We ask about these in a short call and write one fixed price before any work starts."],
+      ["Which documents do I need for online payments?", "Payment providers check the business before they switch payments on. They usually ask for PAN, a bank account and proof of the business, and they decide the final list. We guide you through it."],
+      ["Does the payment provider charge for each order?", "Yes. The provider keeps a part of each payment and pays the rest to your bank account. That charge goes to the provider, not to us. The rates are on the provider's website."],
+      ["Can I sell only on WhatsApp first?", "Yes, and it is a good way to start. A catalogue page with WhatsApp buttons can be part of a Standard website. Move to a full shop when orders become hard to follow."],
+      ["Can you move my products from a marketplace or a spreadsheet?", "Yes, when you can export them. We clean the list, check photos and prices with you and import it, so nobody types it all again."],
+    ],
+    related: ["custom-web-applications", "seo-optimization", "website-maintenance"],
+  },
+  "website-redesign": {
+    heading: "Change the look. Keep what works.",
+    lead: [
+      "A redesign goes wrong when somebody throws away the pages that were bringing customers. So we begin with a list: which pages get visitors, which words they search and which forms they use.",
+      "Then we design around that. The old website stays online until the new one is ready, and every old address leads to its new place.",
+      "The cost depends on three things: how many pages stay, how much of the text has to be written again and whether the website has special parts such as a shop or a login. We look at your site first, then write one fixed price.",
+    ],
+    fit: ["Your website looks older than your business", "It is hard to read on a phone", "Nobody can change it since the developer left"],
+    includes: [
+      ["A look at what you have", "Pages, visitors, search words and broken parts, in a short list."],
+      ["Keep, join or remove", "We decide page by page, together with you."],
+      ["New design", "Made for phones first, with your own photos and words."],
+      ["Old links moved", "Each old address is sent to the right new page, permanently."],
+      ["Faster pages", "Lighter pictures and less code, measured before and after."],
+      ["A safe switch", "We change over at a quiet hour and keep a copy of the old site."],
+    ],
+    receive: ["A list of what stays, changes and goes", "The new website, checked on phones and computers", "A table of old and new addresses", "A copy of your old website"],
+    faqs: [
+      ["What does a website redesign cost in India?", `Compare it with a new website: ours start from ${lowestPrice} for up to ${standard.pages} pages and ${premiumPrice} for up to ${premium.pages}. A redesign can be less work when the text and photos are good, or more when there are many old pages to move. We look at your site and give you a fixed price after a short call.`],
+      ["Will I lose my place on Google?", "Nobody can promise that positions stay the same. The risk is much lower when good pages are kept, old addresses are redirected and titles are moved with care. That is part of our work."],
+      ["Will my website be offline while you work?", "No. We build the new one at a separate, private address. Yours stays online until you approve the new one."],
+      ["Can you redesign a website that somebody else made?", "Yes. We need access to the hosting and the domain. If you do not have it, we help you get it back first."],
+      ["Do I need new photos and text?", "Not always. We use what is good and tell you what is missing. New photos of your place and your team usually make the biggest difference."],
+    ],
+    related: ["seo-optimization", "website-development", "hosting-deployment"],
   },
   "custom-web-applications": {
     heading: "When the spreadsheet stops coping.",
@@ -127,7 +184,9 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
     receive: ["A written description of the rules the system follows", "Working software at the end of every stage", "Tests for the parts that must not fail", "Source code, database and documentation in your accounts"],
     faqs: [
       ["Should we buy a ready-made tool instead?", "Sometimes, yes. If a product already fits most of your process, we will say so. Custom software makes sense when your process is the thing that makes you different."],
+      ["Can you make billing, stock or booking software?", "Yes. These are the most common requests: bills with GST, stock that goes down with each sale, or bookings that cannot overlap. We fit them to how your shop or office already works."],
       ["Can we start small?", "We prefer it. The first version solves one real problem, and the people using it help decide what comes next."],
+      ["What does custom software cost?", "It gets a fixed price after a short call. We price one useful first version, in writing, and each later part separately. So you never sign for something nobody can describe yet."],
       ["Can you move our existing data?", "Yes. We check it, clean up what is inconsistent, test the import and keep the original untouched."],
       ["Who can maintain it later?", "Any capable engineer. We use common tools, keep the structure clear and hand over the documentation."],
     ],
@@ -137,9 +196,10 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
     heading: "Your address, in your name.",
     lead: [
       "Your domain is the one part of your online presence you cannot easily replace. Yet many businesses discover that a former supplier owns it, or that nobody remembers the login.",
-      "We put it in order: the right owner, the right records, renewal switched on and a written note of how everything is connected.",
+      "We put it in order, and we add email at your own name, such as info@yourshop.in. It looks like a real business, and it stays yours when staff change.",
+      "At the end you have the right owner, the right records, renewal switched on and a written note of how everything is connected.",
     ],
-    fit: ["You are not sure who controls your domain", "Email stopped working after a website change", "You are moving to a new provider and cannot afford downtime"],
+    fit: ["You still send quotes from a personal Gmail address", "You are not sure who controls your domain", "Email stopped working after a website change"],
     includes: [
       ["Choosing and registering", "Help finding a name that is short, available and easy to say on the phone."],
       ["DNS records", "The entries that point your website, email and tools to the right place."],
@@ -153,7 +213,8 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
       ["Do you own the domain after you set it up?", "No. It is registered in your name and your account, unless we agree something else in writing."],
       ["Will my email stop during a transfer?", "It should not if the records are copied before the switch. We plan the order, lower the waiting times and check delivery afterwards."],
       ["How long do DNS changes take?", "Often minutes, sometimes up to two days, because other networks keep the old answer for a while."],
-      ["Are domain fees included?", "No. Registration and renewal are paid to the provider. We tell you the cost before you buy."],
+      ["Are domain fees included?", "In our Standard, Premium and Custom websites, yes, for the first year. After that the domain renews every year. If you only need the domain set up, you pay the provider directly and we tell you the cost before you buy."],
+      ["How many business email addresses do I get?", `Up to ${standard.emails} with a Standard website and up to ${premium.emails} with Premium, for example info@ and orders@ your own name.`],
     ],
     related: ["hosting-deployment", "technical-support", "website-development"],
   },
@@ -175,7 +236,9 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
     receive: ["A live, connected environment in your account", "A written release and rollback procedure", "A list of monthly third-party costs", "Access for the people you name"],
     faqs: [
       ["Which hosting providers do you work with?", "We work with common cloud and website hosting platforms and choose by need. If you already have an account you like, we can usually use it."],
-      ["Is hosting included in your price?", "The setup work is. Provider charges are separate and paid from your own account, so you always see them."],
+      ["Is hosting included in your price?", "In our Standard, Premium and Custom websites, hosting and the domain are included for the first year. If you only ask us to set up or move hosting, the provider charges your own account and you see every bill."],
+      ["Why is hosting cheap in the first year and expensive later?", "Many providers show a low first price and renew at a higher one. Look for the renewal price before you buy, and compare the total for three years. The same is true for domain names."],
+      ["What should a small business website pay for?", "A domain name, hosting, and email if the provider charges for it. A secure https certificate is often free. Be careful with extra items that are ticked for you at checkout."],
       ["Can you move my website without downtime?", "We plan for none: copy, test on the new server, then switch. If a short pause is unavoidable we tell you first and choose a quiet hour."],
       ["What happens if a release goes wrong?", "We go back to the previous version, then find the cause. That is why the rollback is prepared before the release."],
     ],
@@ -184,12 +247,12 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
   "website-maintenance": {
     heading: "Someone is looking after it.",
     lead: [
-      "Websites age quietly. Packages go out of date, forms stop sending, certificates expire, and usually a customer notices first. Maintenance means somebody checks before that happens.",
+      "Websites age quietly. Plugins go out of date, forms stop sending, certificates expire, and usually a customer notices first. Maintenance means somebody checks before that happens.",
       "We agree what is covered, how to reach us and what counts as urgent. No vague promises, just a list.",
     ],
     fit: ["The person who built your site has moved on", "Nobody has updated it in the last year", "You want small changes done without a new project each time"],
     includes: [
-      ["Updates", "Frameworks, plugins and packages kept current, and tested before they go live."],
+      ["Updates", "Frameworks and plugins kept current, and tested before they go live."],
       ["Security fixes", "Known problems reviewed and patched in order of risk."],
       ["Backups", "Regular copies, and a restore test so you know they work."],
       ["Monitoring", "Checks that the site is up, the forms send and the certificate is valid."],
@@ -198,10 +261,12 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
     ],
     receive: ["A written list of what is covered", "One place to send requests", "A record of every change", "Early warning about things that will need work"],
     faqs: [
-      ["Can you maintain a website you did not build?", "Yes. We begin with a review, tell you what condition it is in, and then agree a plan."],
+      ["Can you maintain a website you did not build?", "Yes. We begin with a review, tell you what condition it is in, and then agree what we will look after."],
       ["What is not covered?", "New features and redesigns are separate projects with their own price. Hosting, domain and licence fees are paid to the provider."],
-      ["How fast do you respond?", "Response times are written into your plan, because a brochure site and a busy shop need different ones."],
-      ["Can I stop the plan?", "Yes, under the notice period in your agreement. You keep the code, the accounts and the records."],
+      ["What does website maintenance cost?", "It depends on the size of the website, how often it changes and how fast you need an answer. We look at it and give you one fixed price after a short call."],
+      ["My website was built by you. Do I need this in the first year?", `Support for fixes is included for ${pricing.support}. Website care is for more than fixes: new text and photos, regular updates, checks and a monthly note.`],
+      ["How fast do you respond?", "We agree it in writing, because a small business site and a busy shop need different answers."],
+      ["Can I stop?", "Yes, under the notice period in your agreement. You keep the code, the accounts and the records."],
     ],
     related: ["technical-support", "hosting-deployment", "seo-optimization"],
   },
@@ -224,8 +289,8 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
     faqs: [
       ["What do you need to start?", "The address of the website, what you see, when it started and, if you have it, access to the hosting. Never send passwords through the form. We will arrange a safe way."],
       ["Do you repair websites built by someone else?", "Yes. Most repairs start that way. We take a backup first and change as little as possible."],
-      ["What does a repair cost?", "We look at the problem first and give you a price in writing before we fix it."],
-      ["Can you help my team with everyday website questions?", "Yes. A maintenance plan includes a contact for questions, small changes and regular checks."],
+      ["What does a repair cost?", "We look at the problem first and give you a fixed price in writing before we fix it. If you have a website from us, fixes are included for 1 year."],
+      ["Can you help my team with everyday website questions?", "Yes. Website care includes a contact for questions, small changes and regular checks."],
     ],
     related: ["website-maintenance", "hosting-deployment", "domain-management"],
   },
@@ -247,9 +312,10 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
     receive: ["A list of problems in order of importance", "Improved pages, with a record of each change", "Search Console and Analytics access in your name", "A regular report on clicks, searches and enquiries"],
     faqs: [
       ["Can you put us first on Google?", "Nobody can promise that, and we would be careful with anyone who does. We can make your pages more useful, faster and easier to find, and report the results openly."],
+      ["What does SEO cost?", "A fixed price after a short call, because a 5-page website and a shop with 500 products are different work. You get a list of the jobs first, so you can see what you pay for."],
       ["How long does SEO take?", "Technical fixes can show within weeks. Competitive searches usually take months of steady work, because trust and content build up slowly."],
       ["Do you buy links?", "No. Bought links can damage a website. We prefer content, partners and listings that deserve a link."],
-      ["Do you work on local search?", "Yes. We help with your Google Business Profile, location details and pages for the areas you serve."],
+      ["Do you help businesses in Hyderabad show up on Google Maps?", "Yes. We complete your Google Business Profile, check that your name, address and phone match everywhere and link it to the right page of your website. Google decides the order of results."],
     ],
     related: ["website-development", "website-maintenance", "landing-pages"],
   },
@@ -270,6 +336,7 @@ export const serviceDetails: Record<Service["slug"], ServiceDetail> = {
     ],
     receive: ["One working automation, tested on real examples", "A screen to review and correct its output", "A description of what data is used and where it goes", "A comparison of the work before and after"],
     faqs: [
+      ["What can a website chatbot really do?", "Answer the questions your customers repeat: timings, prices, delivery, documents. It answers from your own content, says so when it does not know, and passes the visitor to WhatsApp or a person."],
       ["Will AI replace my team?", "That is not what we design for. It takes over repeated steps, and your team keeps the judgement and the customer."],
       ["What happens when the AI is wrong?", "It will sometimes be wrong, so we plan for it: confidence checks, human approval and an easy way to correct it."],
       ["Is our data used to train AI models?", "That depends on the provider and the contract. We choose settings that prevent it where they are available, and write down what is sent where."],

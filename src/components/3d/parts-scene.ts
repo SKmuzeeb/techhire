@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import type { Cast, Part } from "./casts";
-import { createMaterials, createRenderer, disposeScene } from "./parts";
+import { breathe, createMaterials, createRenderer, disposeScene, prepare } from "./parts";
 import { castShadows, frameRegion, runner, studioScene, type SceneHandle } from "./stage";
 
 type Body = {
@@ -21,10 +21,12 @@ type Body = {
  * A loose group of parts that moves away from the cursor and jumps when tapped.
  * `region` is the part of `area` the group should fill. `onSet` hears which set of words is showing.
  */
-export function createPartsScene(canvas: HTMLCanvasElement, area: HTMLElement, region: HTMLElement, cast: Cast, onSet?: (index: number) => void): SceneHandle {
+export async function createPartsScene(canvas: HTMLCanvasElement, area: HTMLElement, region: HTMLElement, cast: Cast, onSet?: (index: number) => void): Promise<SceneHandle> {
   const renderer = createRenderer(canvas);
+  await breathe();
   const { scene, freeLight } = studioScene(renderer);
   const m = createMaterials();
+  await breathe();
 
   const camera = new THREE.PerspectiveCamera(32, 2, 0.1, 120);
   const bodies: Body[] = [];
@@ -220,11 +222,17 @@ export function createPartsScene(canvas: HTMLCanvasElement, area: HTMLElement, r
     half.set(width, height).multiplyScalar(4.2 / Math.min(width, height));
     draw();
   };
+  frameRegion(renderer, camera, area, region);
+  await breathe();
+  await prepare(renderer, scene, camera);
   const observer = new ResizeObserver(fit);
   observer.observe(area);
   // Let the parts come together before the first frame is shown.
   fit();
-  for (let i = 0; i < 150; i++) step(1 / 60);
+  for (let i = 0; i < 150; i++) {
+    if (i % 50 === 0) await breathe();
+    step(1 / 60);
+  }
   draw();
 
   return runner(renderer, (dt) => {

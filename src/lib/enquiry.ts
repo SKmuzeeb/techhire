@@ -8,7 +8,7 @@ const fields = {
   company: ["Company", 160],
   subject: ["Subject", 160],
   services: ["Interested in", 600],
-  budget: ["Budget", 60],
+  budget: ["Price type", 60],
   timeline: ["Timeline", 60],
   message: ["Message", 6000],
 } as const;

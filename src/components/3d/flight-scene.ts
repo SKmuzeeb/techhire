@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import {
-  apiModule, box, createMaterials, createRenderer, database, disposeScene, interfaceTexture, palette, studioLight, testPlate, uiPiece, uiPieces,
+  apiModule, breathe, createMaterials, createRenderer, database, disposeScene, prepare, interfaceTexture, palette, studioLight, uiPiece, uiPieces,
 } from "./parts";
 import type { SceneHandle } from "./stage";
 
@@ -8,11 +8,63 @@ import type { SceneHandle } from "./stage";
 const gates = { interface: 0, services: -26, tests: -50, data: -74, servers: -100, exit: -156 };
 const smooth = (value: number, from: number, to: number) => THREE.MathUtils.smoothstep(value, from, to);
 
+/** Cloud bands and craters in greys, painted once. The planet's colour tints it. */
+function planetTexture(seed: number) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 512;
+  const paint = canvas.getContext("2d") as CanvasRenderingContext2D;
+  let state = seed * 9301;
+  const random = () => (state = (state * 9301 + 49297) % 233280) / 233280;
+  paint.fillStyle = "#b4b4b4";
+  paint.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 46; i++) {
+    const shade = 90 + random() * 150;
+    paint.fillStyle = `rgba(${shade}, ${shade}, ${shade}, 0.3)`;
+    const y = random() * 512;
+    const thick = 6 + random() * 34;
+    const wave = 4 + random() * 10;
+    paint.beginPath();
+    paint.moveTo(0, y);
+    for (let x = 0; x <= 1024; x += 16) paint.lineTo(x, y + Math.sin((x / 1024) * Math.PI * 2 * (1 + (i % 4))) * wave);
+    for (let x = 1024; x >= 0; x -= 16) paint.lineTo(x, y + thick + Math.sin((x / 1024) * Math.PI * 2 * (2 + (i % 3))) * wave);
+    paint.fill();
+  }
+  for (let i = 0; i < 70; i++) {
+    const [x, y, r] = [random() * 1024, 60 + random() * 392, 2 + random() ** 3 * 26];
+    paint.fillStyle = "rgba(60, 60, 60, 0.32)";
+    paint.beginPath();
+    paint.arc(x, y, r, 0, 7);
+    paint.fill();
+    paint.strokeStyle = "rgba(255, 255, 255, 0.35)";
+    paint.lineWidth = Math.max(1, r / 8);
+    paint.stroke();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/** A soft round star. */
+function roundDot() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 32;
+  const paint = canvas.getContext("2d") as CanvasRenderingContext2D;
+  const glow = paint.createRadialGradient(16, 16, 0, 16, 16, 16);
+  glow.addColorStop(0, "#fff");
+  glow.addColorStop(0.35, "rgba(255, 255, 255, 0.85)");
+  glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+  paint.fillStyle = glow;
+  paint.fillRect(0, 0, 32, 32);
+  return new THREE.CanvasTexture(canvas);
+}
+
 export type FlightHandle = SceneHandle & { setProgress(value: number): void };
 
 /** `onTravel` receives, for each of the six captions, how far the camera is through its stretch (0 to 1). */
-export function createFlightScene(canvas: HTMLCanvasElement, area: HTMLElement, onTravel: (stretches: number[], dark: number) => void): FlightHandle {
+export async function createFlightScene(canvas: HTMLCanvasElement, area: HTMLElement, onTravel: (stretches: number[], dark: number) => void): Promise<FlightHandle> {
   const renderer = createRenderer(canvas);
+  await breathe();
   const scene = new THREE.Scene();
   const studio = new THREE.Color(palette.studio);
   const black = new THREE.Color(palette.black);
@@ -38,11 +90,13 @@ export function createFlightScene(canvas: HTMLCanvasElement, area: HTMLElement, 
     return { group, home, away, tilt: new THREE.Vector3(Math.sin(i * 3) * 0.9, Math.cos(i * 2) * 1.1, Math.sin(i) * 0.4) };
   });
 
+  await breathe();
+
   // 2. Services: modules wired to a ring the camera flies through.
   const ring = new THREE.Mesh(new THREE.TorusGeometry(3, 0.05, 12, 100), m.glow);
   ring.position.z = gates.services;
   scene.add(ring);
-  const modules = (["API", "Identity", "Rules", "Queue", "Files", "Events", "Payments", "Email"] as const).map((text, i, all) => {
+  const modules = (["WhatsApp", "Enquiry form", "Maps", "Photos", "Prices", "Booking", "Payments", "Email"] as const).map((text, i, all) => {
     const angle = (i / all.length) * Math.PI * 2 + 0.2;
     const dark = i % 3 === 1 || i % 4 === 0;
     const object = apiModule(text, m, i % 4 === 0 ? m.blue : dark ? m.ink : i % 2 ? m.pale : m.white, dark, 2.5, 1.9, 0.8);
@@ -58,61 +112,74 @@ export function createFlightScene(canvas: HTMLCanvasElement, area: HTMLElement, 
     return { object, phase: i };
   });
 
-  // 3. Tests: a perforated wall with one way through.
-  const wall = testPlate(m.blue, 26, 18, 0.5, 0.36, 1.15, 2.7);
-  wall.position.z = gates.tests;
-  const passRing = new THREE.Mesh(new THREE.TorusGeometry(2.78, 0.07, 12, 90), new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false }));
-  passRing.position.z = gates.tests + 0.35;
-  scene.add(wall, passRing);
+  await breathe();
+
+  // 3 and 5. Space: planets to fly past, with moons and stars all around.
+  const planets = [
+    { at: [-11, 3.5, gates.tests - 4], size: 7, color: "#d9d9d9", seed: 3, ring: false },
+    { at: [7.5, -4.2, gates.tests + 5], size: 1.5, color: "#58b9f3", seed: 8, ring: false },
+    { at: [16, 6, gates.servers - 8], size: 7, color: "#62bff2", seed: 5, ring: true },
+    { at: [-8, -5, gates.servers + 4], size: 2.4, color: "#9c9c9c", seed: 11, ring: false },
+    { at: [-12, 5, gates.servers - 24], size: 4.6, color: "#f2f2f2", seed: 14, ring: true },
+  ].map(({ at, size, color, seed, ring: ringed }) => {
+    const object = new THREE.Group();
+    object.position.set(at[0], at[1], at[2]);
+    object.rotation.z = 0.35;
+    const surface = planetTexture(seed);
+    const body = new THREE.Mesh(new THREE.SphereGeometry(size, 64, 40), new THREE.MeshStandardMaterial({ color, map: surface, bumpMap: surface, bumpScale: 1.4, roughness: 0.95, envMapIntensity: 0.25, fog: false }));
+    object.add(body);
+    if (ringed) {
+      for (const [inner, outer, opacity] of [[1.32, 1.58, 0.6], [1.63, 1.8, 0.28]]) {
+        const band = new THREE.Mesh(new THREE.RingGeometry(size * inner, size * outer, 120), new THREE.MeshBasicMaterial({ color: "#e4e4e4", side: THREE.DoubleSide, transparent: true, opacity, depthWrite: false, fog: false }));
+        band.rotation.x = 1.25;
+        object.add(band);
+      }
+    }
+    scene.add(object);
+    return { object, body, surface };
+  });
+
+  const starCount = 1400;
+  const starDepth = 90;
+  const starPlaces = new Float32Array(starCount * 3);
+  for (let i = 0; i < starCount; i++) {
+    const angle = i * 2.39996;
+    const radius = 5 + ((i * 61) % 1000) / 1000 * 34;
+    starPlaces.set([Math.cos(angle) * radius, Math.sin(angle) * radius * 0.8, -((i * 137) % 1000) / 1000 * starDepth], i * 3);
+  }
+  const starShape = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(starPlaces, 3));
+  const starDot = roundDot();
+  const starPaint = new THREE.PointsMaterial({ color: "#ffffff", map: starDot, size: 0.3, transparent: true, opacity: 0, depthWrite: false, fog: false, toneMapped: false });
+  // Two copies, one behind the other, so the sky never ends.
+  const skies = [0, 1].map(() => {
+    const sky = new THREE.Points(starShape, starPaint);
+    sky.frustumCulled = false;
+    scene.add(sky);
+    return sky;
+  });
 
   // 4. Data: databases that slide open as you pass.
-  const stores = Array.from({ length: 9 }, (_, i) => {
+  const stores = Array.from({ length: 6 }, (_, i) => {
     const object = database(m, [m.white, m.blue, m.pale, m.steel][i % 4], 1.7, 4);
     const angle = i * 2.25;
-    object.position.set(Math.cos(angle) * 7.4, Math.sin(angle) * 5.6, gates.data + 9 - i * 2.5);
+    object.position.set(Math.cos(angle) * 7.4, Math.sin(angle) * 5.6, gates.data + 9 - i * 3.6);
     object.rotation.set(Math.sin(i) * 0.5, 0, Math.cos(i * 1.7) * 0.5);
     object.scale.setScalar(1.25);
     scene.add(object);
     return { object, rest: object.children.map((child) => child.position.y) };
   });
 
-  // 5. Servers: a corridor of racks, drawn with two instanced meshes.
-  const columns = 15;
-  const levels = 9;
-  const blades = new THREE.InstancedMesh(box(1.8, 0.86, 3.2, 0.08), m.ink, columns * levels * 2);
-  const lights = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.1, 0.34), new THREE.MeshBasicMaterial({ toneMapped: false }), columns * levels * 6);
   const place = new THREE.Object3D();
   const tint = new THREE.Color();
-  let light = 0;
-  for (let c = 0; c < columns; c++) {
-    for (let l = 0; l < levels; l++) {
-      for (const side of [-1, 1]) {
-        const z = gates.servers + 8 - c * 3.5;
-        const y = (l - (levels - 1) / 2) * 1.02;
-        place.position.set(side * 5, y, z);
-        place.updateMatrix();
-        blades.setMatrixAt((c * levels + l) * 2 + (side > 0 ? 1 : 0), place.matrix);
-        for (let k = 0; k < 3; k++) {
-          place.position.set(side * 4.09, y + 0.18, z - 1 + k * 0.55);
-          place.updateMatrix();
-          lights.setMatrixAt(light, place.matrix);
-          lights.setColorAt(light, tint.set(k === 0 ? "#ffffff" : "#898989").multiplyScalar((c * 7 + l * 3 + k) % 4 ? 1 : 0.2));
-          light++;
-        }
-      }
-    }
-  }
-  blades.frustumCulled = lights.frustumCulled = false;
-  scene.add(blades, lights);
 
-  // Requests: they stream with the camera. A few fail at the test wall and are turned away.
-  const total = 170;
+  // Light streaks that travel with the camera.
+  const total = 130;
   const requests = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.06, 1), new THREE.MeshBasicMaterial({ toneMapped: false }), total);
   requests.frustumCulled = false;
   const stream = Array.from({ length: total }, (_, i) => ({
-    angle: i * 2.399, radius: 1.5 + ((i * 37) % 100) / 34, speed: 7 + ((i * 53) % 60) / 8, offset: (i * 61) % 170, fails: i % 9 === 0,
+    angle: i * 2.399, radius: 1.5 + ((i * 37) % 100) / 34, speed: 7 + ((i * 53) % 60) / 8, offset: (i * 61) % 170,
   }));
-  stream.forEach((item, i) => requests.setColorAt(i, tint.set(item.fails ? "#7d7d7d" : i % 3 ? "#999999" : "#ffffff")));
+  stream.forEach((_, i) => requests.setColorAt(i, tint.set(i % 5 === 0 ? "#62bff2" : i % 3 ? "#999999" : "#ffffff")));
   scene.add(requests);
 
   const look = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -158,6 +225,11 @@ export function createFlightScene(canvas: HTMLCanvasElement, area: HTMLElement, 
       object.rotation.set(Math.sin(time * 0.5 + phase) * 0.16, Math.cos(time * 0.4 + phase * 2) * 0.26, 0);
     }
     ring.rotation.z = time * 0.2;
+    for (const { body } of planets) body.rotation.y = time * 0.06;
+    for (const { object } of planets) object.visible = dark > 0.02;
+    starPaint.opacity = dark;
+    const lap = Math.floor(-z / starDepth);
+    skies.forEach((sky, i) => { sky.position.z = 2 - (lap + i) * starDepth; });
     for (const { object, rest } of stores) {
       const near = 1 - Math.min(1, Math.abs(object.position.z - z + 4) / 13);
       object.children.forEach((disc, i) => {
@@ -168,18 +240,12 @@ export function createFlightScene(canvas: HTMLCanvasElement, area: HTMLElement, 
 
     stream.forEach((item, i) => {
       const length = 170;
-      let along = 14 - ((item.offset + time * item.speed) % length);
+      const along = 14 - ((item.offset + time * item.speed) % length);
       let radius = item.radius;
-      for (const gate of [gates.services, gates.tests]) radius *= 1 - 0.52 * Math.exp(-(((along - gate) / 5) ** 2));
-      let angle = item.angle + along * 0.012;
-      if (item.fails && along < gates.tests + 1) {
-        const bounce = gates.tests + 1 - along;
-        along = gates.tests + 1 + bounce * 0.35;
-        radius += bounce * 0.5;
-        angle += bounce * 0.03;
-      }
+      radius *= 1 - 0.52 * Math.exp(-(((along - gates.services) / 5) ** 2));
+      const angle = item.angle + along * 0.012;
       place.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius * 0.8, along);
-      place.scale.set(dark + 0.001, dark + 0.001, dark * (item.fails ? 0.5 : 1.3) + 0.001);
+      place.scale.set(dark + 0.001, dark + 0.001, dark * 1.3 + 0.001);
       place.updateMatrix();
       requests.setMatrixAt(i, place.matrix);
     });
@@ -206,6 +272,8 @@ export function createFlightScene(canvas: HTMLCanvasElement, area: HTMLElement, 
     camera.updateProjectionMatrix();
     draw(performance.now() / 1000, 0.016);
   };
+  await breathe();
+  await prepare(renderer, scene, camera);
   const observer = new ResizeObserver(resize);
   observer.observe(area);
 
@@ -236,6 +304,8 @@ export function createFlightScene(canvas: HTMLCanvasElement, area: HTMLElement, 
       window.removeEventListener("pointermove", onMove);
       disposeScene(scene);
       screen.dispose();
+      starDot.dispose();
+      planets.forEach(({ surface }) => surface.dispose());
       freeLight();
       // The canvas can be reused when the visitor comes back, so leave its context clean.
       renderer.resetState();

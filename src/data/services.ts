@@ -1,9 +1,13 @@
+import { lowestPrice } from "@/lib/contact";
+
 export type Service = {
   slug:
     | "website-development"
     | "corporate-websites"
     | "portfolio-websites"
     | "landing-pages"
+    | "ecommerce-websites"
+    | "website-redesign"
     | "custom-web-applications"
     | "domain-management"
     | "hosting-deployment"
@@ -26,8 +30,8 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "website-development",
-    seoTitle: "Website Development Company for Growing Businesses",
-    seoDescription: "Responsive, fast and SEO-ready business websites, designed and built by engineers. One fixed price in writing before any work starts.",
+    seoTitle: "Need a Website for Your Business? We Build It",
+    seoDescription: `Business websites from ${lowestPrice}, with domain and hosting for the first year. See the steps, what is included and an example being built.`,
     title: "Website Development",
     shortTitle: "Websites",
     summary: "Responsive sites built to be found and understood.",
@@ -37,7 +41,7 @@ export const services: Service[] = [
   },
   {
     slug: "corporate-websites",
-    seoTitle: "Corporate Website Design and Development Services",
+    seoTitle: "Corporate Website Design Services",
     seoDescription: "Corporate websites that explain what your company does, who leads it and how to start a conversation. Clear structure, fast pages and easy content updates.",
     title: "Corporate Website Development",
     shortTitle: "Corporate",
@@ -48,8 +52,8 @@ export const services: Service[] = [
   },
   {
     slug: "portfolio-websites",
-    seoTitle: "Portfolio Website Design and Development",
-    seoDescription: "Portfolio websites for designers, photographers, studios and professionals. Your best work first, fast images, your own domain and easy updates.",
+    seoTitle: "Portfolio Website Cost in India and Examples",
+    seoDescription: `Portfolio websites for photographers, architects, designers and studios, from ${lowestPrice}. See four example layouts and what decides the cost.`,
     title: "Portfolio Websites",
     shortTitle: "Portfolios",
     summary: "Your best work, on one link.",
@@ -59,8 +63,8 @@ export const services: Service[] = [
   },
   {
     slug: "landing-pages",
-    seoTitle: "Landing Page Design and Development Services",
-    seoDescription: "Landing pages built for one audience, one offer and one action. Copy structure, lead forms, analytics and testing handled by one engineering team.",
+    seoTitle: "Landing Page Cost in India and What You Get",
+    seoDescription: "One page for one advert, one offer and one action. What decides the cost of a landing page, what is included and how each part earns its place.",
     title: "Landing Page Development",
     shortTitle: "Landing Pages",
     summary: "One audience, one offer, one next step.",
@@ -69,9 +73,31 @@ export const services: Service[] = [
     category: "Build",
   },
   {
+    slug: "ecommerce-websites",
+    seoTitle: "Ecommerce Website Development in Hyderabad",
+    seoDescription: "Online shops with products, cart, UPI and card payments, stock and delivery. Try our example shop, then get one fixed price after a short call.",
+    title: "Online Shop and Ecommerce Websites",
+    shortTitle: "Online Shops",
+    summary: "Products, cart, payments and orders.",
+    description: "An online shop where people choose, pay and get a message when the parcel leaves. You see the order and the stock.",
+    hero: "Open a Shop That Never Closes.",
+    category: "Build",
+  },
+  {
+    slug: "website-redesign",
+    seoTitle: "Website Redesign Cost in India and How It Works",
+    seoDescription: "What decides the cost of a website redesign, what happens to your old pages and links, and how to change the look without losing visitors.",
+    title: "Website Redesign",
+    shortTitle: "Redesign",
+    summary: "A new look, with your old links working.",
+    description: "We keep what brings you customers, replace what does not, and move your old addresses safely.",
+    hero: "Same Business. A Website That Finally Shows It.",
+    category: "Build",
+  },
+  {
     slug: "custom-web-applications",
-    seoTitle: "Custom Web Application Development Company",
-    seoDescription: "Custom dashboards, CRM systems, admin and customer portals and workflow software, designed around how your business already works.",
+    seoTitle: "Custom Software Development Company in Hyderabad",
+    seoDescription: "Billing, stock, booking, customer portals and admin panels, made around how your business already works. Built in stages, with a fixed price for each.",
     title: "Custom Web Applications",
     shortTitle: "Web Apps",
     summary: "Dashboards, portals and workflow systems.",
@@ -81,8 +107,8 @@ export const services: Service[] = [
   },
   {
     slug: "domain-management",
-    seoTitle: "Domain and DNS Management Services",
-    seoDescription: "Help with domain registration, DNS records, subdomains, SSL and domain migration. You keep ownership of your domain and full control of the account.",
+    seoTitle: "Business Email Setup and Domain Management",
+    seoDescription: "Email at your own business name, domain registration, DNS records and SSL. Everything in your name, with a written note of what is connected where.",
     title: "Domain and DNS Management",
     shortTitle: "Domains",
     summary: "Registration, records, SSL and migration.",
@@ -92,8 +118,8 @@ export const services: Service[] = [
   },
   {
     slug: "hosting-deployment",
-    seoTitle: "Website Hosting Setup and Deployment Services",
-    seoDescription: "Hosting advice, environment setup, frontend and backend deployment, SSL and migration, configured in an account that stays in your name.",
+    seoTitle: "Domain and Hosting Price in India, Explained",
+    seoDescription: "What domain and hosting really cost each year, why the second year is often higher, and what is included in our website prices.",
     title: "Hosting and Deployment",
     shortTitle: "Deployment",
     summary: "Environments, releases and the move to live.",
@@ -103,8 +129,8 @@ export const services: Service[] = [
   },
   {
     slug: "website-maintenance",
-    seoTitle: "Website Maintenance Services and Support Plans",
-    seoDescription: "Website updates, backups, security patches, uptime monitoring, bug fixes and content changes, under a plan with clear limits and response expectations.",
+    seoTitle: "Website Maintenance Cost in India and What It Covers",
+    seoDescription: "What website care includes, what decides its cost and when you need it: updates, backups, security fixes, checks and content changes.",
     title: "Website Maintenance",
     shortTitle: "Maintenance",
     summary: "Updates, backups, monitoring and fixes.",
@@ -114,7 +140,7 @@ export const services: Service[] = [
   },
   {
     slug: "technical-support",
-    seoTitle: "Website Repair and Technical Support Services",
+    seoTitle: "Fix My Website: Repair and Technical Support",
     seoDescription: "Website down, slow, hacked or not sending emails? We find the cause, repair websites and web applications, and explain what happened in plain words.",
     title: "Website Repair and Tech Support",
     shortTitle: "Repair & Support",
@@ -125,8 +151,8 @@ export const services: Service[] = [
   },
   {
     slug: "seo-optimization",
-    seoTitle: "Technical SEO and Google Optimization Services",
-    seoDescription: "Technical and on-page SEO, Search Console, Analytics 4, sitemaps, page speed and indexing. Honest reporting, and no promises about rankings.",
+    seoTitle: "SEO Company in Hyderabad for Small Businesses",
+    seoDescription: "Technical and on-page SEO, Google Business Profile and Search Console for businesses in Hyderabad. Honest reports, and no promises about positions.",
     title: "Google SEO and Optimization",
     shortTitle: "SEO",
     summary: "Technical and on-page work for search.",
@@ -136,8 +162,8 @@ export const services: Service[] = [
   },
   {
     slug: "ai-automation",
-    seoTitle: "AI Integration and Workflow Automation Services",
-    seoDescription: "Add AI to customer support, documents and internal workflows, with human approval, validation and an audit trail designed in from the start.",
+    seoTitle: "AI Chatbot for Your Website and Daily Work",
+    seoDescription: "A chatbot that answers from your own content, reads invoices and prepares replies, while a person approves what matters. Try the example.",
     title: "AI Integration and Automation",
     shortTitle: "AI & Automation",
     summary: "Supervised AI inside the tools you use.",

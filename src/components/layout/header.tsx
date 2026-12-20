@@ -5,11 +5,12 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/config/site";
+import { industries } from "@/data/industries";
 import { services } from "@/data/services";
 import { CTAButton } from "@/components/ui/cta-button";
 import { Logo } from "@/components/ui/logo";
 
-const describe = (href: string) => services.find((service) => href.endsWith(`/${service.slug}`))?.summary;
+const describe = (href: string) => [...services, ...industries].find(({ slug }) => href.endsWith(`/${slug}`))?.summary;
 
 /** Marks the section the visitor is in. Separate, so that only this part waits for the address. */
 function Current({ href, onChange }: { href: string; onChange: (element: HTMLElement | null, current: boolean) => void }) {
@@ -126,7 +127,7 @@ export function Header() {
                   <Suspense fallback={null}><Current href="/services" onChange={mark} /></Suspense>
                 </button>
                 <div id="services-menu" className="mega" hidden={!megaOpen}>
-                  <div className="mega-in">
+                  <div className="mega-in" data-lenis-prevent>
                     {item.children.map((group) => (
                       <div key={group.label}>
                         <p className="mega-label">{group.label}</p>
@@ -158,7 +159,7 @@ export function Header() {
         </nav>
 
         <CTAButton href="/get-a-quote" className="head-cta" arrow={false}>
-          Discuss a Project
+          Get a Price
         </CTAButton>
         <button type="button" className="head-toggle" aria-label="Open menu" aria-haspopup="dialog" onClick={() => setPanelOpen(true)}>
           <Menu aria-hidden="true" size={22} />
@@ -198,7 +199,7 @@ export function Header() {
           )}
         </nav>
         <div className="panel-cta" onClick={closePanel}>
-          <CTAButton href="/get-a-quote">Discuss a Project</CTAButton>
+          <CTAButton href="/get-a-quote">Get a Price</CTAButton>
         </div>
       </dialog>
     </header>

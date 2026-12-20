@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { FlightHandle } from "@/components/3d/flight-scene";
 import { canRender3d, useScene } from "@/components/3d/use-scene";
@@ -19,9 +20,31 @@ export function Flight() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  // Leaving the page part-way through must not leave the next page without its header.
-  useEffect(() => () => {
-    delete document.documentElement.dataset.immersive;
+  // Hide the header while the flight fills the screen, and bring it back on the way out or on leaving the page.
+  useEffect(() => {
+    if (!live) return;
+    const page = document.documentElement;
+    const read = () => {
+      const rect = section.current?.getBoundingClientRect();
+      const filling = rect && rect.height > 0 && rect.top < window.innerHeight * 0.25 && rect.bottom > window.innerHeight * 0.8;
+      if (filling) page.dataset.immersive = "true";
+      else delete page.dataset.immersive;
+    };
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    return () => {
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+      delete page.dataset.immersive;
+    };
+  }, [live]);
+
+  useEffect(() => {
+    const picture = stage.current;
+    return () => {
+      delete picture?.dataset.ready;
+    };
   }, []);
 
   useScene<FlightHandle>(section, async () => {
@@ -35,29 +58,23 @@ export function Flight() {
       });
     });
   }, (scene) => {
-    const page = document.documentElement;
     const read = () => {
       const element = section.current;
-      if (!element?.isConnected) {
-        delete page.dataset.immersive;
-        return window.removeEventListener("scroll", read);
-      }
+      if (!element?.isConnected) return window.removeEventListener("scroll", read);
       const rect = element.getBoundingClientRect();
-      // Clear the header away just before the flight fills the screen, and bring it back after.
-      const filling = rect.height > 0 && rect.top < window.innerHeight * 0.25 && rect.bottom > window.innerHeight * 0.8;
-      if (filling) page.dataset.immersive = "true";
-      else delete page.dataset.immersive;
       scene.setProgress(Math.min(1, Math.max(0, -rect.top / (rect.height - window.innerHeight))));
     };
     read();
     window.addEventListener("scroll", read, { passive: true });
-  });
+    if (stage.current) stage.current.dataset.ready = "true";
+  }, { margin: "500% 0px", failed: () => setLive(false) });
 
   return (
     <section className="flight" data-live3d={live} ref={section} aria-labelledby="flight-title">
-      <h2 id="flight-title" className={live ? "sr" : "container"}>Inside a product we build.</h2>
+      <h2 id="flight-title" className={live ? "sr" : "container"}>Inside a website we build.</h2>
       <div className="flight-stage" ref={stage}>
         <canvas ref={canvas} aria-hidden="true" />
+        {live && <Image className="flight-still" src="/images/openings/flight.webp" alt="" fill sizes="100vw" loading="eager" />}
         <ol ref={captions} className={live ? "" : "container"}>
           {flight.map((item) => (
             <li key={item.title}>
