@@ -85,6 +85,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 "@type": "WebSite",
                 "@id": `${siteConfig.url}/#website`,
                 name: siteConfig.name,
+                // Other names Google may show if "Technicians" alone is too general.
+                alternateName: [siteConfig.legalName, new URL(siteConfig.url).hostname],
                 url: siteConfig.url,
                 publisher: { "@id": `${siteConfig.url}/#organization` },
               },
