@@ -69,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 name: siteConfig.name,
                 legalName: siteConfig.legalName,
                 url: siteConfig.url,
-                logo: `${siteConfig.url}/icon.svg`,
+                logo: `${siteConfig.url}/logo.png`,
                 description: siteConfig.promise,
                 email: siteConfig.contact.email,
                 telephone: siteConfig.contact.phone.replace(/\s/g, ""),
